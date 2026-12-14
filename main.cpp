@@ -1,0 +1,46 @@
+#include <string>
+#include <vector>
+
+void bit_flip() {
+    unsigned int n = 0b1100u;
+    unsigned int flipped = n ^ 0b1111u;
+    (void)flipped;
+}
+
+void power_of_two() {
+    unsigned int n = 64u;
+    bool is_power = (n != 0u) && ((n & (n - 1u)) == 0u);
+    (void)is_power;
+}
+
+void double_value() {
+    int x = 21;
+    int doubled = x * 2;
+    (void)doubled;
+}
+
+void fibonacci_sum() {
+    int f0 = 0, f1 = 1;
+    int acc = 0;
+    for (int i = 0; i < 10; ++i) {
+        acc += f0;
+        int next = f0 + f1;
+        f0 = f1;
+        f1 = next;
+    }
+    (void)acc;
+}
+
+extern "C" int lucid_bridge();
+extern "C" void radiant_hollow();
+extern "C" void lunar_canyon();
+
+int main() {
+    bit_flip();
+    power_of_two();
+    double_value();
+    fibonacci_sum();
+    radiant_hollow();
+    lunar_canyon();
+    return lucid_bridge();
+}
