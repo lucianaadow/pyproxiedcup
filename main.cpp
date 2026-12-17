@@ -108,6 +108,28 @@ void small_factorial() {
     (void)result;
 }
 
+void text_contains() {
+    std::string text = "hidden harbor";
+    std::string part = "harbor";
+    bool found = false;
+    for (std::size_t i = 0; i + part.size() <= text.size(); ++i) {
+        bool match = true;
+        for (std::size_t j = 0; j < part.size(); ++j) {
+            if (text[i + j] != part[j]) { match = false; break; }
+        }
+        if (match) { found = true; break; }
+    }
+    (void)found;
+}
+
+void alternate_sum() {
+    int acc = 0;
+    for (int i = 1; i <= 12; ++i) {
+        if (i % 2 == 0) acc += i; else acc -= i;
+    }
+    (void)acc;
+}
+
 extern "C" int lucid_bridge();
 extern "C" void radiant_hollow();
 extern "C" void lunar_canyon();
@@ -128,8 +150,11 @@ int main() {
     merge_text();
     is_palindrome();
     small_factorial();
+    text_contains();
+    alternate_sum();
     radiant_hollow();
     lunar_canyon();
+    return lucid_bridge();
     return lucid_bridge();
     return lucid_bridge();
     return lucid_bridge();
