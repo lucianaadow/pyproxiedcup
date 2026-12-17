@@ -93,6 +93,21 @@ void merge_text() {
     (void)joined;
 }
 
+void is_palindrome() {
+    std::string text = "level";
+    bool palindrome = true;
+    for (std::size_t i = 0; i < text.size() / 2; ++i) {
+        if (text[i] != text[text.size() - 1 - i]) { palindrome = false; break; }
+    }
+    (void)palindrome;
+}
+
+void small_factorial() {
+    int result = 1;
+    for (int i = 1; i <= 6; ++i) result *= i;
+    (void)result;
+}
+
 extern "C" int lucid_bridge();
 extern "C" void radiant_hollow();
 extern "C" void lunar_canyon();
@@ -111,8 +126,11 @@ int main() {
     parity_count();
     text_length();
     merge_text();
+    is_palindrome();
+    small_factorial();
     radiant_hollow();
     lunar_canyon();
+    return lucid_bridge();
     return lucid_bridge();
     return lucid_bridge();
     return lucid_bridge();
