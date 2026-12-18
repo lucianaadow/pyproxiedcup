@@ -122,6 +122,41 @@ void factorial_sum() {
     (void)acc;
 }
 
+void check_orthogonal_rows() {
+    std::vector<std::vector<int>> m = {{1, 1, 1, 1}, {1, -1, 1, -1}, {1, 1, -1, -1}, {1, -1, -1, 1}};
+    int orthogonal_pairs = 0;
+    std::vector<int> norms;
+    for (std::size_t i = 0; i < m.size(); ++i) {
+        int norm = 0;
+        for (int v : m[i]) norm += v * v;
+        norms.push_back(norm);
+        for (std::size_t j = i + 1; j < m.size(); ++j) {
+            int dot = 0;
+            for (std::size_t k = 0; k < m[i].size(); ++k) dot += m[i][k] * m[j][k];
+            if (dot == 0) orthogonal_pairs++;
+        }
+    }
+    int result = orthogonal_pairs * 10 + norms[0];
+    (void)result;
+}
+
+void equal_subset_partition_possible() {
+    int nums[6] = {3, 1, 5, 9, 12, 4};
+    int total = 0;
+    for (int x : nums) total += x;
+    bool possible = (total % 2 == 0);
+    if (possible) {
+        int half = total / 2;
+        std::vector<char> reachable(static_cast<std::size_t>(half + 1), 0);
+        reachable[0] = 1;
+        for (int x : nums)
+            for (int s = half; s >= x; --s)
+                if (reachable[static_cast<std::size_t>(s - x)]) reachable[static_cast<std::size_t>(s)] = 1;
+        possible = reachable[static_cast<std::size_t>(half)] != 0;
+    }
+    (void)possible;
+}
+
 extern "C" int lucid_bridge();
 extern "C" void radiant_hollow();
 extern "C" void lunar_canyon();
@@ -143,8 +178,11 @@ int main() {
     text_contains();
     average_values();
     factorial_sum();
+    check_orthogonal_rows();
+    equal_subset_partition_possible();
     radiant_hollow();
     lunar_canyon();
+    return lucid_bridge();
     return lucid_bridge();
     return lucid_bridge();
     return lucid_bridge();
