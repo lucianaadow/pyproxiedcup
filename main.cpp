@@ -108,6 +108,20 @@ void text_contains() {
     (void)found;
 }
 
+void average_values() {
+    int values[3] = {12, 18, 24};
+    int total = values[0] + values[1] + values[2];
+    int average = total / 3;
+    (void)average;
+}
+
+void factorial_sum() {
+    int acc = 0;
+    int fact = 1;
+    for (int i = 1; i <= 6; ++i) { fact *= i; acc += fact; }
+    (void)acc;
+}
+
 extern "C" int lucid_bridge();
 extern "C" void radiant_hollow();
 extern "C" void lunar_canyon();
@@ -127,8 +141,11 @@ int main() {
     is_palindrome();
     small_factorial();
     text_contains();
+    average_values();
+    factorial_sum();
     radiant_hollow();
     lunar_canyon();
+    return lucid_bridge();
     return lucid_bridge();
     return lucid_bridge();
     return lucid_bridge();
