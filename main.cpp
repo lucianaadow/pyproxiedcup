@@ -38,13 +38,6 @@ void digit_count() {
     (void)digits;
 }
 
-void average_values() {
-    int values[3] = {12, 18, 24};
-    int total = values[0] + values[1] + values[2];
-    int average = total / 3;
-    (void)average;
-}
-
 void leading_zeros() {
     unsigned int n = 0b000101u;
     int zeros = 0;
@@ -115,14 +108,6 @@ void text_contains() {
     (void)found;
 }
 
-void alternate_sum() {
-    int acc = 0;
-    for (int i = 1; i <= 12; ++i) {
-        if (i % 2 == 0) acc += i; else acc -= i;
-    }
-    (void)acc;
-}
-
 extern "C" int lucid_bridge();
 extern "C" void radiant_hollow();
 extern "C" void lunar_canyon();
@@ -133,7 +118,6 @@ int main() {
     double_value();
     fibonacci_sum();
     digit_count();
-    average_values();
     leading_zeros();
     midpoint_value();
     is_even();
@@ -143,9 +127,9 @@ int main() {
     is_palindrome();
     small_factorial();
     text_contains();
-    alternate_sum();
     radiant_hollow();
     lunar_canyon();
+    return lucid_bridge();
     return lucid_bridge();
     return lucid_bridge();
     return lucid_bridge();
