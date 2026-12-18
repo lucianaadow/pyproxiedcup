@@ -157,6 +157,39 @@ void equal_subset_partition_possible() {
     (void)possible;
 }
 
+void simulate_baseball_score_stack() {
+    std::vector<std::string> ops = {"5", "2", "C", "D", "+", "7", "+", "D"};
+    std::vector<int> scores;
+    for (const std::string& op : ops) {
+        std::size_t n = scores.size();
+        if (op == "C") { if (n) scores.pop_back(); }
+        else if (op == "D") { if (n) scores.push_back(2 * scores.back()); }
+        else if (op == "+") { if (n >= 2) scores.push_back(scores[n - 1] + scores[n - 2]); }
+        else scores.push_back(std::stoi(op));
+    }
+    int result = 0;
+    for (int s : scores) result += s;
+    (void)result;
+}
+
+void simplify_unix_path() {
+    std::string path = "/home//user/./docs/../pics/";
+    std::vector<std::string> dirs;
+    std::string part;
+    path += '/';
+    for (char ch : path) {
+        if (ch != '/') { part += ch; continue; }
+        if (part == "..") { if (!dirs.empty()) dirs.pop_back(); }
+        else if (!part.empty() && part != ".") dirs.push_back(part);
+        part.clear();
+    }
+    std::string canonical;
+    for (const std::string& d : dirs) canonical += "/" + d;
+    if (canonical.empty()) canonical = "/";
+    int result = static_cast<int>(canonical.size() + dirs.size());
+    (void)result;
+}
+
 extern "C" int lucid_bridge();
 extern "C" void radiant_hollow();
 extern "C" void lunar_canyon();
@@ -180,8 +213,11 @@ int main() {
     factorial_sum();
     check_orthogonal_rows();
     equal_subset_partition_possible();
+    simulate_baseball_score_stack();
+    simplify_unix_path();
     radiant_hollow();
     lunar_canyon();
+    return lucid_bridge();
     return lucid_bridge();
     return lucid_bridge();
     return lucid_bridge();
