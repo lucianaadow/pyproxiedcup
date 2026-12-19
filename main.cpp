@@ -190,6 +190,36 @@ void simplify_unix_path() {
     (void)result;
 }
 
+void base_conversion_decimal_to_any() {
+    long number = 100000;
+    int base = 36;
+    const std::string alphabet = "0123456789abcdefghijklmnopqrstuvwxyz";
+    std::string repr;
+    if (base >= 2 && base <= 36) {
+        long v = number;
+        do {
+            repr.insert(repr.begin(), alphabet[static_cast<std::size_t>(v % base)]);
+            v /= base;
+        } while (v > 0);
+    }
+    (void)repr;
+}
+
+void approximate_information_entropy() {
+    std::string symbols = "abracadabra";
+    std::vector<int> freq(256, 0);
+    for (char c : symbols) ++freq[static_cast<std::size_t>(static_cast<unsigned char>(c))];
+    double entropy = 0.0;
+    for (int f : freq) {
+        if (f == 0) continue;
+        double p = static_cast<double>(f) / static_cast<double>(symbols.size());
+        double y = (p - 1.0) / (p + 1.0), term = y, ln = 0.0;
+        for (int k = 0; k < 30; ++k) { ln += term / (2 * k + 1); term *= y * y; }
+        entropy -= p * 2.0 * ln / 0.6931471805599453;
+    }
+    (void)entropy;
+}
+
 extern "C" int lucid_bridge();
 extern "C" void radiant_hollow();
 extern "C" void lunar_canyon();
@@ -215,20 +245,9 @@ int main() {
     equal_subset_partition_possible();
     simulate_baseball_score_stack();
     simplify_unix_path();
+    base_conversion_decimal_to_any();
+    approximate_information_entropy();
     radiant_hollow();
     lunar_canyon();
-    return lucid_bridge();
-    return lucid_bridge();
-    return lucid_bridge();
-    return lucid_bridge();
-    return lucid_bridge();
-    return lucid_bridge();
-    return lucid_bridge();
-    return lucid_bridge();
-    return lucid_bridge();
-    return lucid_bridge();
-    return lucid_bridge();
-    return lucid_bridge();
-    return lucid_bridge();
     return lucid_bridge();
 }
