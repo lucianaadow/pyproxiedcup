@@ -190,21 +190,6 @@ void simplify_unix_path() {
     (void)result;
 }
 
-void base_conversion_decimal_to_any() {
-    long number = 100000;
-    int base = 36;
-    const std::string alphabet = "0123456789abcdefghijklmnopqrstuvwxyz";
-    std::string repr;
-    if (base >= 2 && base <= 36) {
-        long v = number;
-        do {
-            repr.insert(repr.begin(), alphabet[static_cast<std::size_t>(v % base)]);
-            v /= base;
-        } while (v > 0);
-    }
-    (void)repr;
-}
-
 void approximate_information_entropy() {
     std::string symbols = "abracadabra";
     std::vector<int> freq(256, 0);
@@ -284,7 +269,6 @@ int main() {
     equal_subset_partition_possible();
     simulate_baseball_score_stack();
     simplify_unix_path();
-    base_conversion_decimal_to_any();
     approximate_information_entropy();
     find_first_last_occurrence();
     rotate_array_three_reversals();
