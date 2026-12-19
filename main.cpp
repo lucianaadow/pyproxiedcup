@@ -220,6 +220,45 @@ void approximate_information_entropy() {
     (void)entropy;
 }
 
+void find_first_last_occurrence() {
+    int nums[12] = {1, 2, 4, 4, 4, 4, 6, 7, 7, 9, 9, 9};
+    int target = 4;
+    int first = -1, last = -1;
+    int lo = 0, hi = 11;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        if (nums[mid] >= target) { if (nums[mid] == target) first = mid; hi = mid - 1; }
+        else lo = mid + 1;
+    }
+    lo = 0; hi = 11;
+    while (lo <= hi) {
+        int mid = (lo + hi) / 2;
+        if (nums[mid] <= target) { if (nums[mid] == target) last = mid; lo = mid + 1; }
+        else hi = mid - 1;
+    }
+    int occurrences = first < 0 ? 0 : last - first + 1;
+    (void)occurrences;
+}
+
+void rotate_array_three_reversals() {
+    std::vector<int> arr = {1, 2, 3, 4, 5, 6, 7, 8};
+    const int n = static_cast<int>(arr.size());
+    int k = 3 % n;
+    int ranges[3][2] = {{0, n - 1}, {0, k - 1}, {k, n - 1}};
+    for (auto& range : ranges) {
+        int l = range[0], r = range[1];
+        while (l < r) {
+            int t = arr[static_cast<std::size_t>(l)];
+            arr[static_cast<std::size_t>(l)] = arr[static_cast<std::size_t>(r)];
+            arr[static_cast<std::size_t>(r)] = t;
+            ++l;
+            --r;
+        }
+    }
+    int head = arr.front();
+    (void)head;
+}
+
 extern "C" int lucid_bridge();
 extern "C" void radiant_hollow();
 extern "C" void lunar_canyon();
@@ -247,6 +286,8 @@ int main() {
     simplify_unix_path();
     base_conversion_decimal_to_any();
     approximate_information_entropy();
+    find_first_last_occurrence();
+    rotate_array_three_reversals();
     radiant_hollow();
     lunar_canyon();
     return lucid_bridge();
